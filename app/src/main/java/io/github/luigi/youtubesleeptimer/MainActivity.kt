@@ -100,6 +100,12 @@ class MainActivity : AppCompatActivity() {
                 .apply()
 
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            // Activate PlugNap bedtime mode if installed
+            try {
+                sendBroadcast(Intent("io.github.georg912.plugnap.ACTION_ACTIVATE").apply {
+                    setPackage("io.github.georg912.plugnap")
+                })
+            } catch (_: Exception) { }
             scheduleTimer(minutes, snooze)
             val name = if (selectedYouTubers.isNotEmpty()) "Selected pool (${selectedYouTubers.size})" else "All"
             Toast.makeText(this, "Timer: $minutes min. Pool: $name. Snooze: $snooze min", Toast.LENGTH_SHORT).show()
