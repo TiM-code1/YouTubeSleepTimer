@@ -44,18 +44,11 @@ class YouTuberAdapter(
         executor.execute {
             try {
                 if (item.avatarUrl.isEmpty()) {
+                    // Try unavatar.io first (reliable YouTube avatar service)
                     try {
-                        val oembedUrl = "https://www.youtube.com/oembed?url=${java.net.URLEncoder.encode(item.channelUrl, "UTF-8")}&format=json"
-                        val json = URL(oembedUrl).readText()
-                        val thumbUrl = Regex("\"thumbnail_url\"\\s*:\\s*\"([^\"]+)\"").find(json)?.groupValues?.get(1)
-                        if (thumbUrl != null) item.avatarUrl = thumbUrl
-                    } catch (_: Exception) {
-                        try {
-                            val page = URL(item.channelUrl).readText()
-                            val ogImage = Regex("<meta\\s+property=\"og:image\"\\s+content=\"([^\"]+)\"").find(page)?.groupValues?.get(1)
-                            if (ogImage != null) item.avatarUrl = ogImage
-                        } catch (_: Exception) { }
-                    }
+                        val name = item.channelUrl.substringAfter("@")
+                        item.avatarUrl = "https://unavatar.io/youtube/$name"
+                    } catch (_: Exception) { }
                 }
                 if (item.avatarUrl.isNotEmpty()) {
                     val bmp = BitmapFactory.decodeStream(URL(item.avatarUrl).openStream())

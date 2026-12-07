@@ -58,8 +58,8 @@ Requirements: Android Studio, JDK 21, Android SDK Platform 34.
 - **Overlay**: `TYPE_APPLICATION_OVERLAY` full-screen, non-cancelable by back button
 - **Dismiss**: long-press (3s) required
 - **Snooze**: reschedules alarm for 5 or 10 minutes
-- **Avatars**: fetched via YouTube oEmbed API with og:image fallback
+- **Avatars**: fetched via unavatar.io (reliable YouTube avatar service)
 - **Schedules**: stored in SharedPreferences as JSON, triggered via AlarmManager
 - **Min SDK**: 26 (Android 8.0) | **Target SDK**: 34 (Android 14)
 - **Language**: Kotlin
-- **Version**: v1.0
+- **Version**: v1.2

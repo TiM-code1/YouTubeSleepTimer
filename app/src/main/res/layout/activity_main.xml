@@ -22,6 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Select a YouTuber (tap to pick, or random on Start):"
+            android:textColor="#FFFFFF"
             android:layout_marginBottom="8dp" />
 
         <androidx.recyclerview.widget.RecyclerView
@@ -47,7 +48,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Timer (minutes):" />
+            android:text="Timer (minutes):"
+            android:textColor="#FFFFFF" />
 
         <EditText
             android:id="@+id/timerField"
@@ -60,7 +62,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Snooze (minutes):" />
+            android:text="Snooze (minutes):"
+            android:textColor="#FFFFFF" />
 
         <EditText
             android:id="@+id/snoozeField"
@@ -111,7 +114,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="v1.1"
+            android:text="v1.2"
             android:gravity="center"
             android:textSize="12sp"
             android:textColor="#888888"
