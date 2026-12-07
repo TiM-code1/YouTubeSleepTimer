@@ -33,15 +33,15 @@ class MainActivity : AppCompatActivity() {
 
     private val youtubers = listOf(
         YouTuber("MrCreeps", "https://www.youtube.com/@MrCreeps",
-            "https://www.youtube.com/@MrCreeps/search?query=sleep+stories"),
+            "https://www.youtube.com/@MrCreeps/search?query=sleep+stories", R.drawable.avatar_mrcreeps),
         YouTuber("Lighthouse Horror", "https://www.youtube.com/@LighthouseHorror",
-            "https://www.youtube.com/@LighthouseHorror/search?query=sleep+stories"),
+            "https://www.youtube.com/@LighthouseHorror/search?query=sleep+stories", R.drawable.avatar_lighthouse),
         YouTuber("CreepsMcPasta", "https://www.youtube.com/@CreepsMcPasta",
-            "https://www.youtube.com/@CreepsMcPasta/search?query=sleep+stories"),
+            "https://www.youtube.com/@CreepsMcPasta/search?query=sleep+stories", R.drawable.avatar_creepsmcpasta),
         YouTuber("LetsRead", "https://www.youtube.com/@LetsReadPodcast",
-            "https://www.youtube.com/@LetsReadPodcast/search?query=sleep+stories"),
+            "https://www.youtube.com/@LetsReadPodcast/search?query=sleep+stories", R.drawable.avatar_letsread),
         YouTuber("MrNightmare", "https://www.youtube.com/@mrnightmare",
-            "https://www.youtube.com/@mrnightmare/search?query=sleep+stories")
+            "https://www.youtube.com/@mrnightmare/search?query=sleep+stories", R.drawable.avatar_mrnightmare)
     )
 
     private var selectedYouTubers: List<YouTuber> = emptyList()

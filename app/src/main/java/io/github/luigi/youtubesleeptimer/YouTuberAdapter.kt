@@ -1,6 +1,5 @@
 package io.github.luigi.youtubesleeptimer
 
-import android.graphics.BitmapFactory
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,15 +7,12 @@ import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import java.net.URL
-import java.util.concurrent.Executors
 
 class YouTuberAdapter(
     private val items: List<YouTuber>,
     private val onSelectionChanged: (List<YouTuber>) -> Unit
 ) : RecyclerView.Adapter<YouTuberAdapter.VH>() {
 
-    private val executor = Executors.newFixedThreadPool(4)
     private val selected = mutableSetOf<Int>()
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
@@ -34,29 +30,12 @@ class YouTuberAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = items[position]
         holder.name.text = item.name
+        holder.avatar.setImageResource(item.avatarResId)
         holder.checkBox.setOnCheckedChangeListener(null)
         holder.checkBox.isChecked = selected.contains(position)
         holder.checkBox.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) selected.add(position) else selected.remove(position)
             onSelectionChanged(selected.map { items[it] })
-        }
-
-        executor.execute {
-            try {
-                if (item.avatarUrl.isEmpty()) {
-                    // Try unavatar.io first (reliable YouTube avatar service)
-                    try {
-                        val name = item.channelUrl.substringAfter("@")
-                        item.avatarUrl = "https://unavatar.io/youtube/$name"
-                    } catch (_: Exception) { }
-                }
-                if (item.avatarUrl.isNotEmpty()) {
-                    val bmp = BitmapFactory.decodeStream(URL(item.avatarUrl).openStream())
-                    holder.avatar.post {
-                        holder.avatar.setImageBitmap(bmp)
-                    }
-                }
-            } catch (_: Exception) { }
         }
     }
 
